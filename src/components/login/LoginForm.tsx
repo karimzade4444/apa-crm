@@ -77,7 +77,12 @@ export default function LoginForm() {
           label="Логин"
           placeholder="Введите ваш логин"
           type="text"
-          startIcon={<UserRound size={18} />}
+          startIcon={
+            <UserRound
+              size={18}
+              className="text-white border-white placeholder:text-white"
+            />
+          }
         />
 
         <FormInput<LoginSchema>
@@ -86,7 +91,12 @@ export default function LoginForm() {
           label="Пароль"
           placeholder="Введите пароль"
           type="password"
-          startIcon={<LockKeyhole size={18} />}
+          startIcon={
+            <LockKeyhole
+              size={18}
+              className="text-white placeholder:text-white"
+            />
+          }
         />
 
         {/* Server error */}

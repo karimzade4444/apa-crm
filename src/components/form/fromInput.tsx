@@ -39,7 +39,7 @@ const FormInput = <T extends FieldValues>({
       {label && (
         <label
           htmlFor={name}
-          className="flex items-center gap-1 text-sm font-medium"
+          className="flex items-center gap-1 text-sm font-medium text-white"
         >
           <span>{label}</span>
           {required && <span className="text-red-500">*</span>}
@@ -50,7 +50,7 @@ const FormInput = <T extends FieldValues>({
         name={name}
         control={control}
         render={({ field }) => (
-          <InputGroup>
+          <InputGroup className="border-white/20 bg-white/5 text-white focus-within:border-[#c9a45c] focus-within:ring-1 focus-within:ring-[#c9a45c]/30">
             <InputGroupInput
               {...field}
               id={name}
@@ -77,9 +77,9 @@ const FormInput = <T extends FieldValues>({
                   }
                 >
                   {showPassword ? (
-                    <EyeOff className="h-4 w-4" />
+                    <EyeOff className="h-4 w-4 text-white" />
                   ) : (
-                    <Eye className="h-4 w-4" />
+                    <Eye className="h-4 w-4 text-white" />
                   )}
                 </InputGroupButton>
               </InputGroupAddon>
