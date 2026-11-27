@@ -1,44 +1,44 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  --background: oklch(0.9842 0.0034 247.8575);
-  --foreground: oklch(0.1823 0.0315 261.0989);
-  --card: oklch(1.0000 0 0);
-  --card-foreground: oklch(0.1823 0.0315 261.0989);
-  --popover: oklch(1.0000 0 0);
-  --popover-foreground: oklch(0.1823 0.0315 261.0989);
-  --primary: oklch(0.7350 0.1462 84.2671);
-  --primary-foreground: oklch(1.0000 0 0);
-  --secondary: oklch(0.2861 0.0539 261.4916);
-  --secondary-foreground: oklch(0.9683 0.0069 247.8956);
-  --muted: oklch(0.9683 0.0069 247.8956);
-  --muted-foreground: oklch(0.5544 0.0407 257.4166);
-  --accent: oklch(0.8047 0.1230 85.4733);
-  --accent-foreground: oklch(0.1823 0.0315 261.0989);
-  --destructive: oklch(0.6368 0.2078 25.3313);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(1.0000 0 0);
-  --border: oklch(0.1823 0.0315 261.0989);
-  --input: oklch(0.1823 0.0315 261.0989);
-  --ring: oklch(0.7350 0.1462 84.2671);
-  --chart-1: oklch(0.7350 0.1462 84.2671);
-  --chart-2: oklch(0.7148 0.1257 215.2209);
-  --chart-3: oklch(0.6959 0.1491 162.4796);
-  --chart-4: oklch(0.6056 0.2189 292.7172);
-  --chart-5: oklch(0.6450 0.2154 16.4393);
-  --sidebar: oklch(1.0000 0 0);
-  --sidebar-foreground: oklch(0.1823 0.0315 261.0989);
-  --sidebar-primary: oklch(0.7350 0.1462 84.2671);
-  --sidebar-primary-foreground: oklch(1.0000 0 0);
-  --sidebar-accent: oklch(0.8047 0.1230 85.4733);
-  --sidebar-accent-foreground: oklch(0.1823 0.0315 261.0989);
-  --sidebar-border: oklch(0.1823 0.0315 261.0989);
-  --sidebar-ring: oklch(0.7350 0.1462 84.2671);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
   --font-sans: Inter;
   --font-serif: Inter;
   --font-mono: JetBrains Mono;
-  --radius: 0.75rem;
+  --radius: 0.625rem;
   --shadow-x: 0px;
   --shadow-y: 10px;
   --shadow-blur: 40px;
@@ -55,41 +55,43 @@
   --shadow-2xl: 0px 10px 40px 0px hsl(10, 18, 32 / 0.15);
   --tracking-normal: -0.015em;
   --spacing: 0.25rem;
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
 }
 
 .dark {
-  --background: oklch(0.1823 0.0315 261.0989);
-  --foreground: oklch(0.9683 0.0069 247.8956);
-  --card: oklch(0.2322 0.0461 261.7358);
-  --card-foreground: oklch(0.9683 0.0069 247.8956);
-  --popover: oklch(0.2322 0.0461 261.7358);
-  --popover-foreground: oklch(0.9683 0.0069 247.8956);
-  --primary: oklch(0.8047 0.1230 85.4733);
-  --primary-foreground: oklch(0.1823 0.0315 261.0989);
-  --secondary: oklch(0.2861 0.0539 261.4916);
-  --secondary-foreground: oklch(0.9683 0.0069 247.8956);
-  --muted: oklch(0.2861 0.0539 261.4916);
-  --muted-foreground: oklch(0.7646 0.0312 262.5064);
-  --accent: oklch(0.8047 0.1230 85.4733);
-  --accent-foreground: oklch(0.9683 0.0069 247.8956);
-  --destructive: oklch(0.6368 0.2078 25.3313);
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
   --destructive-foreground: oklch(1.0000 0 0);
-  --border: oklch(1.0000 0 0);
-  --input: oklch(1.0000 0 0);
-  --ring: oklch(0.8047 0.1230 85.4733);
-  --chart-1: oklch(0.8047 0.1230 85.4733);
-  --chart-2: oklch(0.7148 0.1257 215.2209);
-  --chart-3: oklch(0.6959 0.1491 162.4796);
-  --chart-4: oklch(0.6056 0.2189 292.7172);
-  --chart-5: oklch(0.6450 0.2154 16.4393);
-  --sidebar: oklch(0.1823 0.0315 261.0989);
-  --sidebar-foreground: oklch(0.9683 0.0069 247.8956);
-  --sidebar-primary: oklch(0.8047 0.1230 85.4733);
-  --sidebar-primary-foreground: oklch(0.1823 0.0315 261.0989);
-  --sidebar-accent: oklch(0.8047 0.1230 85.4733);
-  --sidebar-accent-foreground: oklch(0.9683 0.0069 247.8956);
-  --sidebar-border: oklch(1.0000 0 0);
-  --sidebar-ring: oklch(0.8047 0.1230 85.4733);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.556 0 0);
   --font-sans: Inter;
   --font-serif: Inter;
   --font-mono: JetBrains Mono;
@@ -168,6 +170,10 @@
   --tracking-wide: calc(var(--tracking-normal) + 0.025em);
   --tracking-wider: calc(var(--tracking-normal) + 0.05em);
   --tracking-widest: calc(var(--tracking-normal) + 0.1em);
+  --font-heading: var(--font-sans);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
 }
 
 @layer base {
@@ -177,5 +183,8 @@
   body {
     @apply bg-background text-foreground;
     letter-spacing: var(--tracking-normal);
+  }
+  html {
+    @apply font-sans;
   }
 }
