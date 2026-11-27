@@ -1,9 +1,8 @@
-import React from 'react'
+import LoginScene from "@/components/login/LoginScene"
 
-const Page = () => {
-  return (
-    <div>Page</div>
-  )
+
+const LoginPage = () => {
+  return <LoginScene/>
 }
 
-export default Page
+export default LoginPage

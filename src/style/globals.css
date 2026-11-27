@@ -1,0 +1,17 @@
+
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* Typography */
+@theme {
+  --font-sans: "Manrope Variable", sans-serif;
+  --font-serif: "Playfair Display Variable", serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+body {
+  font-family: var(--font-sans);
+}
