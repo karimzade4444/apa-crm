@@ -2,7 +2,7 @@
 
 const Page = () => {
   return (
-    <div>Page</div>
+    <div>Pамамаage</div>
   )
 }
 
