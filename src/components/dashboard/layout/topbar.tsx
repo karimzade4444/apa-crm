@@ -2,6 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { Menu, Search, Bell, ChevronRight } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
 interface TopbarProps {
   onMenuClick: () => void;
@@ -63,13 +64,13 @@ export default function Topbar({ onMenuClick }: TopbarProps) {
         </div>
 
         {/* Notifications */}
-        <button
+        <Button
           aria-label="Уведомления"
           className="relative flex size-10 items-center justify-center rounded-xl border border-slate-200 text-slate-500 transition-colors hover:border-[#c9a45c]/40 hover:bg-[#c9a45c]/5 hover:text-[#a98542]"
         >
           <Bell size={18} />
           <span className="absolute right-2 top-2 size-2 rounded-full border-2 border-white bg-[#c9a45c]" />
-        </button>
+        </Button>
 
         <div className="hidden h-9 w-px bg-slate-200 sm:block" />
 

@@ -8,8 +8,6 @@ import LoginCard from "./LoginCard";
 export default function LoginScene() {
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
-
-  // Smooth movement
   const x = useSpring(mouseX, {
     stiffness: 70,
     damping: 20,
@@ -56,27 +54,12 @@ export default function LoginScene() {
         }}
       />
 
-      {/* Dark overlay */}
       <div className="pointer-events-none absolute inset-0 bg-linear-to-br from-[#061d35]/95 via-[#061d35]/80 to-[#061d35]/90" />
-
-      {/* Gold light effects */}
       <div className="pointer-events-none absolute inset-0">
         <div className="absolute -left-40 -top-40 h-125 w-125 rounded-full bg-[#c9a45c]/10 blur-[130px]" />
 
         <div className="absolute -bottom-40 -right-40 h-125 w-125 rounded-full bg-blue-500/10 blur-[130px]" />
       </div>
-
-      {/* Decorative grid */}
-      <div
-        className="pointer-events-none absolute inset-0 opacity-[0.035]"
-        style={{
-          backgroundImage:
-            "linear-gradient(rgba(255,255,255,.5) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.5) 1px, transparent 1px)",
-          backgroundSize: "55px 55px",
-        }}
-      />
-
-      {/* Login content */}
       <motion.div
         initial={{ opacity: 0, y: 35, scale: 0.97 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -86,10 +69,8 @@ export default function LoginScene() {
         <LoginCard />
       </motion.div>
 
-      {/* Bottom decoration */}
       <div className="absolute bottom-0 left-0 h-0.75 w-full bg-linear-to-r from-transparent via-[#c9a45c] to-transparent" />
 
-      {/* Footer */}
       <div className="absolute bottom-5 flex items-center gap-2 text-xs text-white/50">
         <Landmark size={14} />
         <span>Академия государственного управления</span>

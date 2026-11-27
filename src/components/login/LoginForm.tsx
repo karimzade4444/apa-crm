@@ -14,6 +14,7 @@ import { loginSchema, type LoginSchema } from "@/schemas/auth.schema";
 import FormInput from "../form/fromInput";
 import { saveToken } from "@/helpers/cookies";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { toast } from "sonner";
 
 export default function LoginForm() {
   const router = useRouter();
@@ -32,17 +33,22 @@ export default function LoginForm() {
 
     onSuccess: (res) => {
       saveToken(res.data.accessToken);
+      toast.success("Вход выполнен успешно!", {
+        description: "Добро пожаловать в систему Академии.",
+      });
       router.push("/");
       router.refresh();
     },
 
     onError: (error) => {
       if (isAxiosError(error)) {
-        setServerError(
-          error.response?.data?.message || "Неверный логин или пароль",
-        );
+        toast.error("Ошибка авторизации", {
+          description: "Неверный логин или пароль.",
+        });
       } else {
-        setServerError("Произошла ошибка. Попробуйте ещё раз.");
+        toast.error("Произошла ошибка", {
+          description: "Попробуйте ещё раз.",
+        });
       }
     },
   });
@@ -54,7 +60,6 @@ export default function LoginForm() {
 
   return (
     <div>
-      {/* Heading */}
       <div className="mb-9">
         <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-[#c9a45c]">
           Административная система
@@ -69,7 +74,6 @@ export default function LoginForm() {
         </p>
       </div>
 
-      {/* Form */}
       <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
         <FormInput<LoginSchema>
           name="login"
