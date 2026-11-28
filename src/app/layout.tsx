@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import "@/style/globals.css";
 import ClientProviders from "@/lib/providers/clientProviders";
+import "@mantine/core/styles.css";
+import "mantine-datatable/styles.css";
 
 import "@fontsource-variable/manrope";
 import "@fontsource-variable/playfair-display";
