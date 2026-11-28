@@ -23,7 +23,7 @@ import {
 
 import { useCurrentUser } from "@/hooks/auth/useCurrentUser";
 import LogoutButton from "./logout-Button";
-import Image from "next/image";
+import { getImageUrl } from "@/lib/utils";
 
 const pageTitles: Record<string, string> = {
   "/": "Обзор",
@@ -47,20 +47,10 @@ export default function Topbar() {
   const userName = user?.userName || "Не указан";
   const email = user?.email || "Email не указан";
   const role = user?.role || "Не указана";
-  const photo = user?.photoUrl;
 
-  // Убираем /api из адреса, если он присутствует в переменной окружения.
-  const backendOrigin = process.env.NEXT_PUBLIC_BACKEND_API?.replace(
-    /\/api\/?$/,
-    "",
-  ).replace(/\/$/, "");
 
-  // Поддерживаем как относительный путь, так и полный URL.
-  const photoSrc = photo
-    ? photo.startsWith("http")
-      ? photo
-      : `${backendOrigin}${photo.startsWith("/") ? "" : "/"}${photo}`
-    : undefined;
+  
+const photoSrc = getImageUrl(user?.photoUrl);
 
   const initials = fullName
     .split(" ")
@@ -75,7 +65,8 @@ export default function Topbar() {
 
     if (photoSrc && !imageError) {
       return (
-        <Image
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
           key={photoSrc}
           src={photoSrc}
           alt={fullName}
