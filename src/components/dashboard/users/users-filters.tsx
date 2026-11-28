@@ -2,6 +2,15 @@
 
 import { Search, X } from "lucide-react";
 
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from "@/components/ui/input-group";
+
 interface UsersFiltersProps {
   search: string;
   onSearchChange: (value: string) => void;
@@ -12,6 +21,8 @@ interface UsersFiltersProps {
   roles: string[];
 }
 
+const DEFAULT_ROLES = ["SuperAdmin", "Admin", "Editor"];
+
 export default function UsersFilters({
   search,
   onSearchChange,
@@ -21,55 +32,92 @@ export default function UsersFilters({
   onStatusChange,
   roles,
 }: UsersFiltersProps) {
+  const availableRoles = roles.length > 0 ? roles : DEFAULT_ROLES;
+
   return (
-    <div className="flex flex-col gap-3 rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm lg:flex-row">
-      <div className="relative flex-1">
-        <Search
-          size={18}
-          className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"
-        />
+    <div className="relative z-20 flex flex-col gap-3 rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm lg:flex-row">
+      {/* Search */}
 
-        <input
-          value={search}
-          onChange={(e) => onSearchChange(e.target.value)}
-          placeholder="Поиск по имени, логину или email..."
-          className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50 pl-11 pr-10 text-sm outline-none transition placeholder:text-slate-400 focus:border-[#c9a45c] focus:bg-white focus:ring-2 focus:ring-[#c9a45c]/10"
-        />
+      <div className="min-w-0 flex-1">
+        <InputGroup className="h-11 rounded-xl border border-slate-200 bg-slate-50 shadow-none transition focus-within:border-[#c9a45c] focus-within:ring-2 focus-within:ring-[#c9a45c]/10">
+          <InputGroupAddon align="inline-start">
+            <Search className="size-4.5 text-slate-400" />
+          </InputGroupAddon>
 
-        {search && (
-          <button
-            type="button"
-            onClick={() => onSearchChange("")}
-            className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700"
-          >
-            <X size={16} />
-          </button>
-        )}
+          <InputGroupInput
+            value={search}
+            onChange={(e) => onSearchChange(e.target.value)}
+            placeholder="Поиск по имени, логину или email..."
+            className="text-sm placeholder:text-slate-400"
+          />
+
+          {search && (
+            <InputGroupAddon align="inline-end">
+              <InputGroupButton
+                type="button"
+                size="icon-xs"
+                variant="ghost"
+                onClick={() => onSearchChange("")}
+                aria-label="Очистить поиск"
+              >
+                <X className="size-4 text-slate-400 hover:text-slate-700" />
+              </InputGroupButton>
+            </InputGroupAddon>
+          )}
+        </InputGroup>
       </div>
 
-      <select
-        value={role}
-        onChange={(e) => onRoleChange(e.target.value)}
-        className="h-11 rounded-xl border border-slate-200 bg-white px-3 text-sm text-slate-600 outline-none focus:border-[#c9a45c]"
-      >
-        <option value="">Все роли</option>
+      {/* Role */}
+      <div className="relative z-20 w-full lg:w-45">
+        <Select
+          value={role || "Все роли"}
+          onValueChange={(value) =>
+            onRoleChange(value === "all" ? "" : (value ?? ""))
+          }
+        >
+          <SelectTrigger>
+            <SelectValue placeholder="Все роли" />
+          </SelectTrigger>
 
-        {roles.map((item) => (
-          <option key={item} value={item}>
-            {item}
-          </option>
-        ))}
-      </select>
+          <SelectContent side="bottom" align="start">
+            <SelectItem value="all">Все роли</SelectItem>
 
-      <select
-        value={status}
-        onChange={(e) => onStatusChange(e.target.value)}
-        className="h-11 rounded-xl border border-slate-200 bg-white px-3 text-sm text-slate-600 outline-none focus:border-[#c9a45c]"
-      >
-        <option value="">Все статусы</option>
-        <option value="false">Активные</option>
-        <option value="true">Заблокированные</option>
-      </select>
+            {availableRoles.map((item) => (
+              <SelectItem key={item} value={item}>
+                {item}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+      </div>
+
+      {/* Status */}
+      <div className="relative z-20 w-full lg:w-47.5">
+        <div className="relative z-20 w-full lg:w-47.5">
+          <Select
+            value={status || "all"}
+            onValueChange={(value) =>
+              onStatusChange(value === "all" ? "" : (value ?? ""))
+            }
+          >
+            <SelectTrigger>
+              <SelectValue>
+                {status === "true"
+                  ? "Заблокированные"
+                  : status === "false"
+                    ? "Активные"
+                    : "Все статусы"}
+              </SelectValue>
+            </SelectTrigger>
+
+            <SelectContent side="bottom" align="start">
+              <SelectItem value="all">Все статусы</SelectItem>
+              <SelectItem value="false">Активные</SelectItem>
+              <SelectItem value="true">Заблокированные</SelectItem>
+            </SelectContent>
+          </Select>
+        </div>
+      </div>
     </div>
   );
 }

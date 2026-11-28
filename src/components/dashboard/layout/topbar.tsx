@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { Menu, Search, Bell, ChevronRight } from "lucide-react";
+import { Menu, Bell, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 interface TopbarProps {
@@ -50,18 +50,6 @@ export default function Topbar({ onMenuClick }: TopbarProps) {
       </div>
 
       <div className="flex items-center gap-2 sm:gap-4">
-        {/* Search */}
-        <div className="hidden h-10 w-60 items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 transition-all focus-within:border-[#c9a45c] focus-within:bg-white md:flex">
-          <Search size={17} className="shrink-0 text-slate-400" />
-          <input
-            type="text"
-            placeholder="Поиск..."
-            className="w-full bg-transparent text-xs text-slate-700 outline-none placeholder:text-slate-400"
-          />
-          <kbd className="rounded border border-slate-200 bg-white px-1.5 py-0.5 text-[9px] text-slate-400">
-            /
-          </kbd>
-        </div>
 
         {/* Notifications */}
         <Button
