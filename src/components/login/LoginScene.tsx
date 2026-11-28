@@ -54,12 +54,7 @@ export default function LoginScene() {
         }}
       />
 
-      <div className="pointer-events-none absolute inset-0 bg-linear-to-br from-[#061d35]/95 via-[#061d35]/80 to-[#061d35]/90" />
-      <div className="pointer-events-none absolute inset-0">
-        <div className="absolute -left-40 -top-40 h-125 w-125 rounded-full bg-[#c9a45c]/10 blur-[130px]" />
-
-        <div className="absolute -bottom-40 -right-40 h-125 w-125 rounded-full bg-blue-500/10 blur-[130px]" />
-      </div>
+     
       <motion.div
         initial={{ opacity: 0, y: 35, scale: 0.97 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}

@@ -23,6 +23,7 @@
     "cn": "^0.5.2",
     "cookies": "^0.9.2",
     "js-cookie": "^3.0.8",
+    "jwt-decode": "^4.0.0",
     "lucide-react": "^1.82.0",
     "mantine-datatable": "^9.8.4",
     "motion": "^14.14.0",
